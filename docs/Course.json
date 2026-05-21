@@ -1,0 +1,121 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Course API",
+    "version": "1.0.0",
+    "description": "API documentation for managing courses."
+  },
+  "paths": {
+    "/courses": {
+      "get": {
+        "summary": "List all courses",
+        "responses": {
+          "200": {
+            "description": "A list of courses."
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a new course",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" },
+                  "professor": { "type": "string" }
+                },
+                "required": ["name", "professor"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Course created successfully."
+          }
+        }
+      }
+    },
+    "/courses/{id}": {
+      "get": {
+        "summary": "Get a course by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Course details."
+          },
+          "404": {
+            "description": "Course not found."
+          }
+        }
+      },
+      "put": {
+        "summary": "Update a course by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" },
+                  "professor": { "type": "string" }
+                },
+                "required": ["name", "professor"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Course updated successfully."
+          },
+          "404": {
+            "description": "Course not found."
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a course by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Course deleted successfully."
+          },
+          "404": {
+            "description": "Course not found."
+          }
+        }
+      }
+    }
+  }
+}
